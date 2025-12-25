@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Sana 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1545048702-79362596cdc9");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+/* ❄️ Snow */
+.snow{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.snow span{
+  position:absolute;
+  top:-10px;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  animation:snow 10s linear infinite;
+  opacity:0.8;
+}
+@keyframes snow{
+  to{transform:translateY(110vh);}
+}
+
+/* Layout */
+.container{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:30px 20px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+}
+
+/* Text */
+.title{font-size:2rem;}
+.name{
+  font-size:2.4rem;
+  margin:10px 0;
+  color:#ffd6e0;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 8px #ff6f91;}
+  to{text-shadow:0 0 20px #ffb3c6;}
+}
+
+.text{
+  font-size:1.1rem;
+  margin:20px 0;
+  min-height:60px;
+  transition:opacity 0.5s ease;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4b5c;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+button:active{transform:scale(0.96);}
+
+.final{
+  display:none;
+  font-size:1.2rem;
+  margin-top:15px;
+  line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="snow" id="snow"></div>
+
+<div class="container">
+  <div class="card">
+    <div class="title">🎄 Merry Christmas 🎄</div>
+    <div class="name">Sana</div>
+
+    <div class="text" id="text">
+      You make my winters warmer and cozy everytime you smile or laugh it feels like I have everything that i could ask for. ❤️
+    </div>
+
+    <button id="btn">Click To See 🤭</button>
+
+    <div class="final" id="final">
+      Sana,<br>
+      you are my calm breeze in my stormy mind, your comfort your presence,<br>
+      is my most beautiful Christmas gift ❤️🎄
+    </div>
+  </div>
+</div>
+
+<script>
+/* ❄️ Snow creation */
+const snow=document.getElementById("snow");
+for(let i=0;i<120;i++){
+  const s=document.createElement("span");
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(Math.random()*5+6)+"s";
+  s.style.opacity=Math.random();
+  snow.appendChild(s);
+}
+
+/* 🎵 Music (browser safe) */
+const music=document.getElementById("music");
+let started=false;
+
+function startMusic(){
+  if(!started){
+    music.play().catch(()=>{});
+    started=true;
+  }
+}
+
+/* 💌 Messages */
+const messages=[
+  "You make my winters warmer and bright ❤️You are my calm, my happiness, my forever Christmas gift 🎄💝",
+  "Every winter reminds me of you ❄️You are my winter warmth, my softest lullaby, my sweetest forever ❤️❄️",
+  "Your smile is my favorite Christmas light ✨Your smile lights up my darkest winter nights ✨",
+  "💕💖Tere bina... mere din adhoore hain teri yaadon se hi zindagi poori lagti hai Loving you is my safest feeling 💖Sana, you are my Christmas miracle, my dream come true 🎄💖"
+];
+let step=0;
+
+document.getElementById("btn").onclick = () => {
+
+  // 🎵 START MUSIC (GUARANTEED)
+  if(!started){
+    music.play().then(()=>{started=true;}).catch(()=>{});
+  }
+
+  const text=document.getElementById("text");
+  const final=document.getElementById("final");
+  const btn=document.getElementById("btn");
+
+  text.style.opacity=0;
+
+  setTimeout(()=>{
+    step++;
+    if(step<messages.length){
+      text.textContent=messages[step];
+      text.style.opacity=1;
+    }else{
+      text.style.display="none";
+      btn.style.display="none";
+      final.style.display="block";
+    }
+  },500);
+};
+</script>
+
+</body>
+</html>
